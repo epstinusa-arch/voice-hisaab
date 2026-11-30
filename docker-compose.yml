@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      # The server always listens on 8080 inside the container; the host
+      # port above is configurable via PORT in .env.
+      - PORT=8080
+      # Optional — without it the app uses its built-in rule-based parser.
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+    volumes:
+      - voice-hisaab-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  voice-hisaab-data:

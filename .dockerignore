@@ -1,0 +1,10 @@
+.git
+node_modules
+client/dist
+data/*.db
+data/*.db-journal
+data/*.db-wal
+.env
+*.log
+README.md
+PACKAGING-NOTES.md
